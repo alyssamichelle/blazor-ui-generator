@@ -1,0 +1,75 @@
+@page "/compliance"
+@inject DashboardUiState UiState
+
+<PageTitle>Compliance | APEX Finance</PageTitle>
+
+<section class="page-grid-two">
+    <div class="glass-card">
+        <h2>Compliance Readiness</h2>
+        <TelerikArcGauge>
+            <ArcGaugePointers>
+                <ArcGaugePointer Value="82" />
+            </ArcGaugePointers>
+        </TelerikArcGauge>
+    </div>
+
+    <div class="glass-card">
+        <h2>Regulatory Drift</h2>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Line" Data="@(new object[] { 65, 67, 68, 72, 78, 82 })" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </div>
+
+    <div class="glass-card full-width">
+        <h2>Program Timeline</h2>
+        <TelerikGrid Data="@Tasks">
+            <GridColumns>
+                <GridColumn Field="@nameof(ComplianceTask.Name)" Title="Task" />
+                <GridColumn Field="@nameof(ComplianceTask.Owner)" Title="Owner" />
+                <GridColumn Field="@nameof(ComplianceTask.Start)" Title="Start" DisplayFormat="{0:dd MMM}" />
+                <GridColumn Field="@nameof(ComplianceTask.End)" Title="End" DisplayFormat="{0:dd MMM}" />
+                <GridColumn Title="Signal">
+                    <Template Context="row">
+                        @{
+                            var task = (ComplianceTask)row;
+                        }
+                        @if (task.AiSuggested)
+                        {
+                            <span class="ai-flag">✦ AI suggested</span>
+                        }
+                        else
+                        {
+                            <span class="status-pill success">On track</span>
+                        }
+                    </Template>
+                </GridColumn>
+            </GridColumns>
+        </TelerikGrid>
+    </div>
+</section>
+
+@code {
+    private readonly List<ComplianceTask> Tasks =
+    [
+        new() { Name = "PSD2 exception review", Owner = "Risk Ops", Start = DateTime.Today.AddDays(-3), End = DateTime.Today.AddDays(4), AiSuggested = true },
+        new() { Name = "KYC process audit", Owner = "Controls", Start = DateTime.Today, End = DateTime.Today.AddDays(7), AiSuggested = false },
+        new() { Name = "AML threshold tuning", Owner = "Fraud", Start = DateTime.Today.AddDays(1), End = DateTime.Today.AddDays(10), AiSuggested = true }
+    ];
+
+    protected override void OnInitialized()
+    {
+        UiState.SetContext("Gantt");
+        UiState.SetInsight("Two compliance tasks show delay risk; AI recommends re-prioritizing AML threshold tuning.");
+    }
+
+    private sealed class ComplianceTask
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Owner { get; set; } = string.Empty;
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+        public bool AiSuggested { get; set; }
+    }
+}

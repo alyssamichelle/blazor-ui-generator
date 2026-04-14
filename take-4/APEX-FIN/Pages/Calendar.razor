@@ -1,0 +1,60 @@
+@page "/calendar"
+@inject DashboardUiState UiState
+
+<PageTitle>Calendar | APEX Finance</PageTitle>
+
+<section class="page-grid-two">
+    <div class="glass-card full-width">
+        <h2>Payment Operations Week</h2>
+        <TelerikScheduler Data="@Events" Height="560px" Date="@SelectedDate" View="SchedulerView.Week">
+            <SchedulerViews>
+                <SchedulerWeekView StartTime="@WeekStartTime" EndTime="@WeekEndTime" />
+            </SchedulerViews>
+        </TelerikScheduler>
+    </div>
+
+    <div class="glass-card">
+        <h2>Liquidity Trend</h2>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Area" Data="@(new object[] { 8, 10, 11, 15, 14, 18, 19 })" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </div>
+
+    <div class="glass-card">
+        <h2>SLA Bullet</h2>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Bar" Data="@(new object[] { 88, 95 })" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </div>
+</section>
+
+@code {
+    private DateTime SelectedDate { get; set; } = DateTime.Today;
+    private DateTime WeekStartTime { get; } = new(1, 1, 1, 8, 0, 0);
+    private DateTime WeekEndTime { get; } = new(1, 1, 1, 20, 0, 0);
+
+    private readonly List<SchedulerEvent> Events =
+    [
+        new() { Id = 1, Title = "CHAPS settlement checkpoint", Start = DateTime.Today.AddHours(9), End = DateTime.Today.AddHours(10) },
+        new() { Id = 2, Title = "Fraud anomaly review", Start = DateTime.Today.AddHours(11), End = DateTime.Today.AddHours(12) },
+        new() { Id = 3, Title = "Treasury liquidity sync", Start = DateTime.Today.AddDays(1).AddHours(14), End = DateTime.Today.AddDays(1).AddHours(15) }
+    ];
+
+    protected override void OnInitialized()
+    {
+        UiState.SetContext("Calendar");
+        UiState.SetInsight("Tomorrow afternoon has the highest concentration of risk and liquidity events.");
+    }
+
+    private sealed class SchedulerEvent
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+    }
+}

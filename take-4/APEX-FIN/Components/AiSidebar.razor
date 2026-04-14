@@ -1,0 +1,47 @@
+@implements IDisposable
+@inject DashboardUiState UiState
+
+<aside class="ai-sidebar glass-card">
+    <div class="ai-header">
+        <span>✦ APEX AI</span>
+        <span class="context-pill">@UiState.ActiveContext</span>
+    </div>
+
+    <p class="ai-insight">@UiState.ActiveInsight</p>
+
+    <div class="ai-thread">
+        <div class="msg user">Where are we leaking conversion?</div>
+        <div class="msg ai">Checkout auth failures in EU merchants are +23% over the last 2h. Retry success rate drops after the 3rd attempt.</div>
+        <div class="msg user">Any fraud clusters?</div>
+        <div class="msg ai">Card-testing signatures increased on two BIN ranges. Recommend temporary step-up verification.</div>
+    </div>
+
+    <div class="ai-actions">
+        <TelerikButton Class="apex-btn">Summarize current view</TelerikButton>
+        <TelerikButton Class="apex-btn">Detect anomalies</TelerikButton>
+        <TelerikButton Class="apex-btn">Generate report</TelerikButton>
+    </div>
+
+    <div class="ai-context glass-subtle">
+        <div>Context awareness</div>
+        <ul>
+            <li>Grid: Transaction Risk</li>
+            <li>Gantt: Compliance Program</li>
+            <li>KPI: Settlement + Fraud drift</li>
+        </ul>
+    </div>
+</aside>
+
+@code {
+    protected override void OnInitialized()
+    {
+        UiState.Changed += Refresh;
+    }
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        UiState.Changed -= Refresh;
+    }
+}

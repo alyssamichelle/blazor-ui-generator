@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "dgSpecHash": "tImTC3ZYMo8=",
+  "success": true,
+  "projectFilePath": "/Users/alyssanicoll/Development/prompt-challenge/blazor/take-2/Apex-Finance/Apex-Finance.csproj",
+  "expectedPackageFiles": [
+    "/Users/alyssanicoll/.nuget/packages/microsoft.aspnetcore.app.internal.assets/10.0.5/microsoft.aspnetcore.app.internal.assets.10.0.5.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/microsoft.extensions.ai/9.5.0/microsoft.extensions.ai.9.5.0.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/microsoft.extensions.ai.abstractions/9.5.0/microsoft.extensions.ai.abstractions.9.5.0.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/system.security.cryptography.pkcs/9.0.9/system.security.cryptography.pkcs.9.0.9.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.ai.smartcomponents.extensions/2.1.0/telerik.ai.smartcomponents.extensions.2.1.0.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.datasource/4.0.1/telerik.datasource.4.0.1.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.documents.core/2026.1.210/telerik.documents.core.2026.1.210.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.documents.fixed/2026.1.210/telerik.documents.fixed.2026.1.210.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.documents.spreadsheet/2026.1.210/telerik.documents.spreadsheet.2026.1.210.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.documents.spreadsheet.formatproviders.pdf/2026.1.210/telerik.documents.spreadsheet.formatproviders.pdf.2026.1.210.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.documents.spreadsheetstreaming/2026.1.210/telerik.documents.spreadsheetstreaming.2026.1.210.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.fonticons/4.8.0/telerik.fonticons.4.8.0.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.licensing/1.6.40/telerik.licensing.1.6.40.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.pivot.core/0.1.7/telerik.pivot.core.0.1.7.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.pivot.dataproviders.xmla/0.1.8/telerik.pivot.dataproviders.xmla.0.1.8.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.recurrence/0.2.7/telerik.recurrence.0.2.7.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.svgicons/4.8.0/telerik.svgicons.4.8.0.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.ui.for.blazor/13.1.0/telerik.ui.for.blazor.13.1.0.nupkg.sha512",
+    "/Users/alyssanicoll/.nuget/packages/telerik.zip/2026.1.210/telerik.zip.2026.1.210.nupkg.sha512"
+  ],
+  "logs": []
+}

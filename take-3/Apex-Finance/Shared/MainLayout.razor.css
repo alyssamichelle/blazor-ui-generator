@@ -1,0 +1,204 @@
+.apex-shell {
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.apex-topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.brand-mark {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.65rem;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #00c896, #4f46e5);
+    color: #020617;
+    font-weight: 800;
+}
+
+.brand-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+.brand-subtitle {
+    font-size: 0.74rem;
+    opacity: 0.75;
+}
+
+.top-tabs {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.top-tab {
+    text-decoration: none;
+    color: inherit;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+}
+
+.top-tab.active {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(99, 102, 241, 0.18);
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: clamp(240px, 38vw, 460px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    padding: 0.5rem 0.8rem;
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.search-box input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.88rem;
+}
+
+.icon-action,
+.avatar {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.4);
+    color: inherit;
+    border-radius: 999px;
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.avatar {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.apex-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 1rem;
+}
+
+.apex-main {
+    min-width: 0;
+}
+
+.ai-sidebar {
+    padding: 1rem;
+    height: calc(100vh - 7.5rem);
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.9rem;
+}
+
+.ai-head h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.ai-head span {
+    font-size: 0.78rem;
+    opacity: 0.7;
+}
+
+.context-pill {
+    border-radius: 999px;
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    background: rgba(99, 102, 241, 0.14);
+    font-size: 0.78rem;
+    padding: 0.4rem 0.7rem;
+}
+
+.chat-thread {
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.chat-bubble {
+    border-radius: 0.85rem;
+    padding: 0.65rem;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.chat-bubble p {
+    margin: 0.25rem 0 0;
+    font-size: 0.82rem;
+}
+
+.ai-bubble {
+    background: rgba(79, 70, 229, 0.14);
+}
+
+.user-bubble {
+    background: rgba(0, 200, 150, 0.12);
+}
+
+.ai-actions {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.ai-actions button {
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(15, 23, 42, 0.35);
+    color: inherit;
+    border-radius: 0.7rem;
+    padding: 0.6rem;
+    text-align: left;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 1150px) {
+    .apex-body {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-sidebar {
+        position: static;
+        height: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    .apex-topbar {
+        grid-template-columns: 1fr;
+    }
+
+    .top-actions {
+        width: 100%;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+}

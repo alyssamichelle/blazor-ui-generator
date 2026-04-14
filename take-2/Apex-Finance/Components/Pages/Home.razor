@@ -1,0 +1,337 @@
+﻿@page "/"
+
+<PageTitle>APEX Finance</PageTitle>
+
+<div class="apex-root @(IsDarkMode ? "theme-dark" : "theme-light")">
+    <div class="top-bar glass">
+        <div class="brand-group">
+            <div class="logo-mark">APEX</div>
+            <div>
+                <h1>APEX Finance</h1>
+                <span class="brand-badge">Powered by Telerik Blazor</span>
+            </div>
+        </div>
+        <div class="tab-nav" role="tablist" aria-label="Dashboard sections">
+            @foreach (var tab in TopTabs)
+            {
+                var selected = ActiveTab == tab;
+                <TelerikButton OnClick="@(() => ActiveTab = tab)"
+                               FillMode="ThemeConstants.Button.FillMode.Flat"
+                               Class="@(selected ? "nav-tab active" : "nav-tab")">
+                    @tab
+                </TelerikButton>
+            }
+        </div>
+        <div class="actions-group">
+            <div class="ai-search-pill">
+                <span aria-hidden="true">✦</span>
+                <TelerikTextBox Placeholder="Ask APEX anything…" Width="260px" />
+            </div>
+            <TelerikButton FillMode="ThemeConstants.Button.FillMode.Flat" Class="icon-button">
+                <span aria-hidden="true">🔔</span>
+                <span class="notif-badge">3</span>
+            </TelerikButton>
+            <div class="mode-toggle">
+                <span>@(IsDarkMode ? "Dark" : "Light")</span>
+                <TelerikSwitch @bind-Value="@IsDarkMode" />
+            </div>
+            <TelerikAvatar Rounded="ThemeConstants.Avatar.Rounded.Full">AN</TelerikAvatar>
+        </div>
+    </div>
+
+    <div class="shell-grid">
+        <div class="main-panel">
+            @if (ActiveTab == "Overview")
+            {
+                <section class="kpi-strip" aria-label="Key performance indicators">
+                    @foreach (var metric in Metrics)
+                    {
+                        <article class="metric-card glass">
+                            <h2>@metric.Title</h2>
+                            <div class="metric-value">@metric.Value</div>
+                            <span class="delta @metric.DeltaClass">@metric.Delta</span>
+                            <div class="sparkline-placeholder"></div>
+                        </article>
+                    }
+                </section>
+
+                <section class="insight-ribbon glass" aria-label="AI insight ribbon">
+                    @foreach (var insight in InsightChips)
+                    {
+                        <TelerikButton FillMode="ThemeConstants.Button.FillMode.Flat"
+                                       OnClick="@(() => SelectedInsight = insight)"
+                                       Class="insight-chip">
+                            ✦ @insight
+                        </TelerikButton>
+                    }
+                </section>
+
+                <section class="hero-grid glass" aria-label="AI smart grid">
+                    <div class="grid-header">
+                        <div class="ai-filter">✦ Fraud flagged — 14 results</div>
+                        <div class="nl-filter">
+                            <TelerikTextBox Placeholder="Filter with AI…" Width="300px" />
+                            @foreach (var chip in GridFilterChips)
+                            {
+                                <span class="suggestion-chip">@chip</span>
+                            }
+                        </div>
+                    </div>
+                    <TelerikGrid Data="@Transactions" Height="420px" Pageable="true" PageSize="10" Sortable="true" FilterMode="@GridFilterMode.FilterRow">
+                        <GridColumns>
+                            <GridColumn Field="@nameof(TransactionItem.TransactionId)" Title="Transaction ID" Width="160px" />
+                            <GridColumn Field="@nameof(TransactionItem.Merchant)" Title="Merchant" Width="180px" />
+                            <GridColumn Field="@nameof(TransactionItem.Amount)" Title="Amount" Width="120px" TextAlign="@ColumnTextAlign.Right" />
+                            <GridColumn Field="@nameof(TransactionItem.Currency)" Title="Currency" Width="100px" />
+                            <GridColumn Field="@nameof(TransactionItem.Status)" Title="Status" Width="120px">
+                                <Template Context="item">
+                                    @{
+                                        var row = (TransactionItem)item;
+                                    }
+                                    <span class="status-badge @row.StatusClass">@row.Status</span>
+                                </Template>
+                            </GridColumn>
+                            <GridColumn Field="@nameof(TransactionItem.PaymentRail)" Title="Payment Rail" Width="130px" />
+                            <GridColumn Field="@nameof(TransactionItem.RiskScore)" Title="Risk Score" Width="150px">
+                                <Template Context="item">
+                                    @{
+                                        var row = (TransactionItem)item;
+                                    }
+                                    <div class="risk-cell">
+                                        <TelerikProgressBar Value="@row.RiskScore" Max="100"></TelerikProgressBar>
+                                        <span>@row.RiskScore</span>
+                                    </div>
+                                </Template>
+                            </GridColumn>
+                            <GridColumn Field="@nameof(TransactionItem.Timestamp)" Title="Timestamp" Width="170px" />
+                            <GridColumn Field="@nameof(TransactionItem.AiFlag)" Title="AI Flag" Width="90px" />
+                        </GridColumns>
+                    </TelerikGrid>
+                    <div class="analysis-row">
+                        @foreach (var analysis in Analyses)
+                        {
+                            <article class="analysis-card">
+                                <h3>@analysis.Title</h3>
+                                <p>@analysis.Text</p>
+                                <div class="analysis-actions">
+                                    <TelerikButton FillMode="ThemeConstants.Button.FillMode.Flat">Regenerate</TelerikButton>
+                                    <TelerikButton FillMode="ThemeConstants.Button.FillMode.Flat">Copy</TelerikButton>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </section>
+            }
+            else if (ActiveTab == "Payments")
+            {
+                <section class="charts-row">
+                    <article class="glass chart-card"><h2>Volume by Region & Rail</h2><TelerikChart Height="260px"><ChartSeriesItems><ChartSeries Type="ChartSeriesType.Bar" Data="@BarSeries" Field="@nameof(SeriesPoint.Value)" CategoryField="@nameof(SeriesPoint.Category)" /></ChartSeriesItems></TelerikChart></article>
+                    <article class="glass chart-card"><h2>Failure Rate Region × Month</h2><TelerikChart Height="260px"><ChartSeriesItems><ChartSeries Type="ChartSeriesType.Heatmap" Data="@HeatmapSeries" XField="@nameof(HeatPoint.Month)" YField="@nameof(HeatPoint.Region)" Field="@nameof(HeatPoint.Rate)" /></ChartSeriesItems></TelerikChart></article>
+                    <article class="glass chart-card"><h2>Revenue Split by Rail</h2><TelerikChart Height="260px"><ChartSeriesItems><ChartSeries Type="ChartSeriesType.Donut" Data="@DonutSeries" Field="@nameof(SeriesPoint.Value)" CategoryField="@nameof(SeriesPoint.Category)" /></ChartSeriesItems></TelerikChart></article>
+                </section>
+                <section class="glass pivot-block">
+                    <h2>Revenue & Payments Breakdown</h2>
+                    <TelerikPivotGrid Data="@PivotRows" Height="460px"></TelerikPivotGrid>
+                </section>
+            }
+            else if (ActiveTab == "Calendar")
+            {
+                <section class="glass scheduler-block">
+                    <h2>Payment Operations Calendar</h2>
+                    <TelerikScheduler Data="@SchedulerEvents" Height="480px" @bind-Date="@SchedulerDate" View="@SchedulerView.Week">
+                        <SchedulerViews>
+                            <SchedulerWeekView StartTime="@(new DateTime(2026, 4, 14, 8, 0, 0))" EndTime="@(new DateTime(2026, 4, 14, 20, 0, 0))" />
+                        </SchedulerViews>
+                    </TelerikScheduler>
+                </section>
+                <section class="charts-row">
+                    <article class="glass chart-card"><h2>30-day Settlement Trend</h2><TelerikChart Height="260px"><ChartSeriesItems><ChartSeries Type="ChartSeriesType.Area" Data="@AreaSeries" Field="@nameof(SeriesPoint.Value)" CategoryField="@nameof(SeriesPoint.Category)" /></ChartSeriesItems></TelerikChart></article>
+                    <article class="glass chart-card"><h2>SLA Compliance by Event</h2><TelerikChart Height="260px"><ChartSeriesItems><ChartSeries Type="ChartSeriesType.Bar" Data="@BulletSeries" Field="@nameof(BulletPoint.Current)" CategoryField="@nameof(BulletPoint.Category)" /></ChartSeriesItems></TelerikChart></article>
+                </section>
+            }
+            else
+            {
+                <section class="charts-row">
+                    <article class="glass chart-card"><h2>Overall Compliance Score</h2><TelerikArcGauge></TelerikArcGauge></article>
+                    <article class="glass chart-card"><h2>Compliance Risk Trend</h2><TelerikChart Height="280px"><ChartSeriesItems><ChartSeries Type="ChartSeriesType.Line" Data="@RiskTrendSeries" Field="@nameof(SeriesPoint.Value)" CategoryField="@nameof(SeriesPoint.Category)" /></ChartSeriesItems></TelerikChart></article>
+                </section>
+                <section class="glass gantt-block">
+                    <h2>Compliance Program Timeline</h2>
+                    <TelerikGantt Data="@GanttTasks"
+                                  IdField="Id"
+                                  ParentIdField="ParentId"
+                                  StartField="Start"
+                                  EndField="End"
+                                  TitleField="Title"
+                                  Height="380px"></TelerikGantt>
+                </section>
+            }
+        </div>
+
+        <aside class="ai-sidebar glass @(SidebarCollapsed ? "collapsed" : string.Empty)" aria-label="APEX AI panel">
+            <TelerikButton FillMode="ThemeConstants.Button.FillMode.Flat" OnClick="@(() => SidebarCollapsed = !SidebarCollapsed)" Class="collapse-button">
+                @(SidebarCollapsed ? "⮜" : "⮞")
+            </TelerikButton>
+            @if (!SidebarCollapsed)
+            {
+                <div class="ai-header">
+                    <h2>✦ APEX AI</h2>
+                    <span class="model-pill">Model: Ops-LM</span>
+                </div>
+                <div class="chat-thread">
+                    <article><strong>You</strong><p>Why did payments spike this afternoon?</p></article>
+                    <article><strong>APEX AI</strong><p>Spike rooted in SEPA retry bursts from two UK acquirers, plus one FX rail delay.</p></article>
+                    <article><strong>You</strong><p>Flag them and notify ops lead.</p></article>
+                    <article><strong>APEX AI</strong><p>Done. High-risk cluster flagged and Ops lead notified.</p></article>
+                </div>
+                <div class="quick-actions">
+                    <TelerikButton>Summarize current view</TelerikButton>
+                    <TelerikButton>Detect anomalies</TelerikButton>
+                    <TelerikButton>Generate report</TelerikButton>
+                </div>
+                <div class="context-card">
+                    <h3>Context Awareness</h3>
+                    <p>Reading sources:</p>
+                    <ul>
+                        <li>Grid</li>
+                        <li>Gantt</li>
+                        <li>KPI Strip</li>
+                    </ul>
+                </div>
+                <div class="input-row">
+                    <TelerikTextBox Placeholder="Ask a follow-up…" Width="100%" />
+                </div>
+            }
+        </aside>
+    </div>
+</div>
+
+@code {
+    private readonly List<string> TopTabs = ["Overview", "Payments", "Compliance", "Calendar"];
+    private string ActiveTab { get; set; } = "Overview";
+    private bool SidebarCollapsed { get; set; }
+    private bool IsDarkMode { get; set; }
+    private string SelectedInsight { get; set; } = string.Empty;
+    private DateTime SchedulerDate { get; set; } = DateTime.Today;
+
+    private List<MetricCard> Metrics =>
+    [
+        new("Total Volume", "GBP 18.2M", "+6.2%", "delta-green"),
+        new("Successful Payments", "94.8%", "+1.3%", "delta-green"),
+        new("Failed Transactions", "2,104", "+0.8%", "delta-amber"),
+        new("Avg. Processing Time", "1.82s", "-4.1%", "delta-green"),
+        new("Fraud Alerts", "146", "+23%", "delta-red"),
+        new("Net Settlement", "GBP 17.1M", "+4.5%", "delta-green")
+    ];
+
+    private List<string> InsightChips =>
+    [
+        "Failed payments up 23% in EU region last 2h",
+        "Fraud pattern detected: card testing cluster, Bristol merchants",
+        "SEPA queue recovered in 17m after retry policy patch",
+        "FX lock window utilization at 82% capacity"
+    ];
+
+    private List<string> GridFilterChips => ["High Risk", "EU Region", "SEPA", "Chargebacks"];
+
+    private List<TransactionItem> Transactions =>
+        Enumerable.Range(1, 24).Select(i => new TransactionItem
+        {
+            TransactionId = $"TXN-2024-{100000 + i}",
+            Merchant = i % 3 == 0 ? "Bristol Retail Group" : i % 2 == 0 ? "Manchester Foods" : "London Transit Services",
+            Amount = Math.Round(80 + (i * 37.12m), 2),
+            Currency = "GBP",
+            Status = i % 5 == 0 ? "Failed" : i % 4 == 0 ? "Review" : "Successful",
+            StatusClass = i % 5 == 0 ? "status-red" : i % 4 == 0 ? "status-amber" : "status-green",
+            PaymentRail = i % 2 == 0 ? "SEPA" : "Faster Payments",
+            RiskScore = 18 + (i * 3) % 90,
+            Timestamp = DateTime.Now.AddMinutes(-i * 14).ToString("dd MMM yyyy HH:mm"),
+            AiFlag = i % 4 == 0 ? "✦" : "-"
+        }).ToList();
+
+    private List<AiAnalysis> Analyses =>
+    [
+        new("Root Cause", "Fraud spike linked to rapid low-value card tests from 11 merchants."),
+        new("Operational Risk", "Two settlement windows may breach SLA if retry volume remains above baseline."),
+        new("Action Plan", "Increase velocity controls for amber merchants and monitor SEPA retriers for 4 hours.")
+    ];
+
+    private List<SeriesPoint> BarSeries => [new("UK - SEPA", 280), new("UK - FPS", 220), new("EU - SEPA", 170), new("EU - SWIFT", 120)];
+    private List<HeatPoint> HeatmapSeries => [new("Jan", "UK", 2.1), new("Feb", "UK", 2.4), new("Mar", "EU", 3.1), new("Apr", "EU", 3.8)];
+    private List<SeriesPoint> DonutSeries => [new("SEPA", 51), new("FPS", 28), new("SWIFT", 21)];
+    private List<PivotRow> PivotRows => [new("UK", "SEPA", "Q2", "Apr", 9200000, 52210, 2.4), new("UK", "FPS", "Q2", "Apr", 6400000, 41110, 1.9), new("EU", "SEPA", "Q2", "Apr", 2600000, 15880, 3.7)];
+    private List<SeriesPoint> AreaSeries => [new("D-30", 140), new("D-20", 165), new("D-10", 188), new("D-5", 204), new("Today", 212)];
+    private List<BulletPoint> BulletSeries => [new("Settlement", 94, 98), new("Audit", 89, 96), new("Maintenance", 96, 97)];
+    private List<SeriesPoint> RiskTrendSeries => [new("W1", 38), new("W3", 40), new("W5", 43), new("W7", 39), new("W9", 44), new("W11", 41)];
+
+    private List<SchedulerEvent> SchedulerEvents =>
+    [
+        new() { Id = 1, Title = "SEPA Batch Settlement", Start = DateTime.Today.AddHours(9), End = DateTime.Today.AddHours(10) },
+        new() { Id = 2, Title = "FX Rate Lock Window", Start = DateTime.Today.AddDays(1).AddHours(11), End = DateTime.Today.AddDays(1).AddHours(12) },
+        new() { Id = 3, Title = "Compliance Audit Review", Start = DateTime.Today.AddDays(2).AddHours(14), End = DateTime.Today.AddDays(2).AddHours(15) },
+        new() { Id = 4, Title = "Chargeback Deadline", Start = DateTime.Today.AddDays(3).AddHours(10), End = DateTime.Today.AddDays(3).AddHours(11) },
+        new() { Id = 5, Title = "API Maintenance Window", Start = DateTime.Today.AddDays(4).AddHours(16), End = DateTime.Today.AddDays(4).AddHours(17) },
+        new() { Id = 6, Title = "Q2 Settlement Reconciliation", Start = DateTime.Today.AddDays(5).AddHours(13), End = DateTime.Today.AddDays(5).AddHours(15) }
+    ];
+
+    private List<GanttTask> GanttTasks =>
+    [
+        new() { Id = 1, ParentId = null, Title = "Q2 Regulatory Compliance", Start = DateTime.Today.AddDays(-5), End = DateTime.Today.AddDays(21) },
+        new() { Id = 2, ParentId = 1, Title = "Policy Evidence Collection", Start = DateTime.Today.AddDays(-3), End = DateTime.Today.AddDays(10) },
+        new() { Id = 3, ParentId = 1, Title = "✦ AI-Suggested AML Rule Retune", Start = DateTime.Today.AddDays(4), End = DateTime.Today.AddDays(16) },
+        new() { Id = 4, ParentId = null, Title = "Platform Modernisation", Start = DateTime.Today.AddDays(-12), End = DateTime.Today.AddDays(28) },
+        new() { Id = 5, ParentId = 4, Title = "Payments API Refactor", Start = DateTime.Today.AddDays(-9), End = DateTime.Today.AddDays(12) }
+    ];
+
+    private List<GanttDependency> GanttDependencies =>
+    [
+        new() { Id = 1, FromId = 2, ToId = 3, Type = 1 },
+        new() { Id = 2, FromId = 3, ToId = 5, Type = 1 }
+    ];
+
+    private record MetricCard(string Title, string Value, string Delta, string DeltaClass);
+    private record AiAnalysis(string Title, string Text);
+    private record SeriesPoint(string Category, double Value);
+    private record HeatPoint(string Month, string Region, double Rate);
+    private record BulletPoint(string Category, double Current, double Target);
+    private record PivotRow(string Region, string Rail, string Quarter, string Month, double TotalVolume, int TransactionCount, double FailureRate);
+
+    public class TransactionItem
+    {
+        public string TransactionId { get; set; } = string.Empty;
+        public string Merchant { get; set; } = string.Empty;
+        public decimal Amount { get; set; }
+        public string Currency { get; set; } = "GBP";
+        public string Status { get; set; } = string.Empty;
+        public string StatusClass { get; set; } = string.Empty;
+        public string PaymentRail { get; set; } = string.Empty;
+        public int RiskScore { get; set; }
+        public string Timestamp { get; set; } = string.Empty;
+        public string AiFlag { get; set; } = string.Empty;
+    }
+
+    public class SchedulerEvent
+    {
+        public int Id { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+    }
+
+    public class GanttTask
+    {
+        public int Id { get; set; }
+        public int? ParentId { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public DateTime Start { get; set; }
+        public DateTime End { get; set; }
+    }
+
+    public class GanttDependency
+    {
+        public int Id { get; set; }
+        public int FromId { get; set; }
+        public int ToId { get; set; }
+        public int Type { get; set; }
+    }
+}

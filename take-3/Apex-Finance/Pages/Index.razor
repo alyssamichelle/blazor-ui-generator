@@ -1,0 +1,127 @@
+﻿@page "/"
+
+<PageTitle>Overview</PageTitle>
+
+<section class="screen-head">
+    <div>
+        <h1>Finance Command Center</h1>
+        <p>AI-assisted liquidity, risk, and transaction intelligence across global corridors.</p>
+    </div>
+    <div class="status-pill">Live: 112 systems healthy</div>
+</section>
+
+<section class="kpi-grid">
+    @foreach (var card in KpiCards)
+    {
+        <article class="glass-card kpi-card">
+            <header>
+                <span>@card.Title</span>
+                <strong class="@(card.Delta >= 0 ? "up" : "down")">@card.DeltaText</strong>
+            </header>
+            <h3>@card.Value</h3>
+            <TelerikChart Height="90px">
+                <ChartLegend Visible="false" />
+                <ChartCategoryAxes>
+                    <ChartCategoryAxis Visible="false" />
+                </ChartCategoryAxes>
+                <ChartValueAxes>
+                    <ChartValueAxis Visible="false" />
+                </ChartValueAxes>
+                <ChartSeriesItems>
+                    <ChartSeries Type="ChartSeriesType.Line" Data="@(card.Trend.Cast<object>())" Color="#00C896" />
+                </ChartSeriesItems>
+            </TelerikChart>
+        </article>
+    }
+</section>
+
+<section class="glass-card insight-ribbon">
+    <h3>AI Insight Ribbon</h3>
+    <div class="chip-row">
+        @foreach (var insight in Insights)
+        {
+            <span class="insight-chip">@insight</span>
+        }
+    </div>
+</section>
+
+<section class="glass-card grid-shell">
+    <div class="grid-head">
+        <h3>Smart Transactions Grid</h3>
+        <div class="quick-filters">
+            <button>High risk</button>
+            <button>Needs review</button>
+            <button>High value</button>
+            <button>Cross-border</button>
+        </div>
+    </div>
+
+    <div class="ai-filter">
+        <label>AI filter</label>
+        <input placeholder="Show transfers over $50K with unusual merchant vectors..." />
+    </div>
+
+    <TelerikGrid Data="@Transactions"
+                 Pageable="true"
+                 Sortable="true"
+                 Resizable="true"
+                 Height="520px"
+                 Class="smart-grid">
+        <GridColumns>
+            <GridColumn Field="@nameof(TxItem.Id)" Title="ID" Width="110px" />
+            <GridColumn Field="@nameof(TxItem.Segment)" Title="Segment" Width="160px" />
+            <GridColumn Field="@nameof(TxItem.Region)" Title="Region" Width="120px" />
+            <GridColumn Field="@nameof(TxItem.Amount)" Title="Amount" Width="130px" DisplayFormat="{0:C0}" />
+            <GridColumn Field="@nameof(TxItem.Status)" Title="Status" Width="140px">
+                <Template Context="tx">
+                    @{
+                        var item = (TxItem)tx;
+                    }
+                    <span class="badge @item.Status.ToLowerInvariant()">@item.Status</span>
+                </Template>
+            </GridColumn>
+            <GridColumn Field="@nameof(TxItem.AiScore)" Title="AI Score" Width="120px" />
+            <GridColumn Field="@nameof(TxItem.Updated)" Title="Updated" Width="140px" DisplayFormat="{0:HH:mm}" />
+        </GridColumns>
+    </TelerikGrid>
+</section>
+
+@code {
+    private readonly List<KpiCard> KpiCards =
+    [
+        new("Revenue Flow", "$12.8M", 7.2, new[] { 3, 5, 4, 6, 7, 9, 8 }),
+        new("Settlement Time", "1.3h", -4.1, new[] { 8, 7, 6, 6, 5, 4, 4 }),
+        new("Fraud Exposure", "0.34%", -0.8, new[] { 4, 5, 5, 4, 3, 3, 2 }),
+        new("Compliance SLAs", "98.9%", 1.3, new[] { 6, 6, 7, 8, 8, 9, 9 }),
+        new("Disputes Open", "214", -6.7, new[] { 9, 8, 8, 7, 7, 6, 5 }),
+        new("Cash Buffer", "$4.6M", 2.4, new[] { 4, 4, 5, 6, 6, 7, 8 })
+    ];
+
+    private readonly List<string> Insights =
+    [
+        "Violet signal: debit corridor BR->US deviating from 30-day baseline.",
+        "Treasury confidence up after AI hedging recommendation on EUR exposure.",
+        "Settlement queue anomaly detected in APAC wallet rail.",
+        "Merchant cohort M-19 shows elevated velocity and needs tier-2 review.",
+        "Policy drift alert resolved automatically after threshold calibration."
+    ];
+
+    private readonly List<TxItem> Transactions =
+    [
+        new("TX-48213", "Card Present", "NA", 85400, "Approved", 72, DateTime.Today.AddHours(9.3)),
+        new("TX-48214", "Wallet", "EU", 112450, "Review", 89, DateTime.Today.AddHours(9.5)),
+        new("TX-48216", "Transfer", "LATAM", 76890, "Blocked", 95, DateTime.Today.AddHours(9.8)),
+        new("TX-48219", "Card Not Present", "MEA", 52990, "Approved", 65, DateTime.Today.AddHours(10.2)),
+        new("TX-48222", "ACH", "APAC", 134600, "Review", 84, DateTime.Today.AddHours(10.4)),
+        new("TX-48226", "Wire", "NA", 222300, "Approved", 59, DateTime.Today.AddHours(10.7)),
+        new("TX-48231", "Wallet", "EU", 93300, "Blocked", 91, DateTime.Today.AddHours(11.1)),
+        new("TX-48235", "Transfer", "APAC", 48330, "Approved", 44, DateTime.Today.AddHours(11.6))
+    ];
+
+    private sealed record KpiCard(string Title, string Value, double Delta, IEnumerable<int> Trend)
+    {
+        public string DeltaText => $"{(Delta >= 0 ? "+" : string.Empty)}{Delta:0.0}%";
+    }
+
+    private sealed record TxItem(string Id, string Segment, string Region, decimal Amount, string Status, int AiScore, DateTime Updated);
+}

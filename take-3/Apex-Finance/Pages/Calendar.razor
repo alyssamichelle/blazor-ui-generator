@@ -1,0 +1,75 @@
+@page "/calendar"
+
+<PageTitle>Calendar</PageTitle>
+
+<section class="screen-head">
+    <div>
+        <h1>Treasury Calendar</h1>
+        <p>Operational scheduling connected with projected liquidity and event risk windows.</p>
+    </div>
+</section>
+
+<section class="two-col">
+    <article class="glass-card panel">
+        <h3>Liquidity Projection</h3>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Area" Data="@LiquidityProjection" Field="Value" CategoryField="Day" Color="#6366f1" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </article>
+
+    <article class="glass-card panel">
+        <h3>Event Risk Heat</h3>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Column" Data="@RiskHeat" Field="Risk" CategoryField="Label" Color="#f59e0b" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </article>
+</section>
+
+<section class="glass-card panel">
+    <h3>Smart Scheduler</h3>
+    <TelerikScheduler Data="@Events"
+                      @bind-Date="@SchedulerDate"
+                      Height="540px">
+        <SchedulerViews>
+            <SchedulerDayView />
+            <SchedulerWeekView />
+            <SchedulerMonthView />
+        </SchedulerViews>
+    </TelerikScheduler>
+</section>
+
+@code {
+    private DateTime SchedulerDate { get; set; } = DateTime.Today;
+
+    private readonly List<RiskPoint> LiquidityProjection =
+    [
+        new("Mon", 74), new("Tue", 68), new("Wed", 79), new("Thu", 84), new("Fri", 88)
+    ];
+
+    private readonly List<HeatPoint> RiskHeat =
+    [
+        new("Regulatory Filing", 32), new("Large Settlement", 54), new("FX Window", 47), new("Quarter Close", 71)
+    ];
+
+    private readonly List<CalendarEvent> Events =
+    [
+        new() { Id = 1, Title = "Liquidity Committee", Start = DateTime.Today.AddHours(10), End = DateTime.Today.AddHours(11), IsAllDay = false },
+        new() { Id = 2, Title = "EMEA Settlement Window", Start = DateTime.Today.AddDays(1).AddHours(13), End = DateTime.Today.AddDays(1).AddHours(15), IsAllDay = false },
+        new() { Id = 3, Title = "AML Threshold Review", Start = DateTime.Today.AddDays(2).AddHours(9), End = DateTime.Today.AddDays(2).AddHours(10), IsAllDay = false }
+    ];
+
+    private sealed record RiskPoint(string Day, int Value);
+    private sealed record HeatPoint(string Label, int Risk);
+    private sealed class CalendarEvent
+    {
+        public int Id { get; init; }
+        public string Title { get; init; } = string.Empty;
+        public DateTime Start { get; init; }
+        public DateTime End { get; init; }
+        public bool IsAllDay { get; init; }
+    }
+}

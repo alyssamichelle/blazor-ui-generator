@@ -1,0 +1,79 @@
+@page "/payments"
+@inject DashboardUiState UiState
+
+<PageTitle>Payments | APEX Finance</PageTitle>
+
+<section class="page-grid-two">
+    <div class="glass-card">
+        <h2>Rail Throughput by Region</h2>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Column" Name="FPS" Data="@(new object[] { 24, 31, 35, 39 })" Stack="rails" />
+                <ChartSeries Type="ChartSeriesType.Column" Name="BACS" Data="@(new object[] { 12, 15, 17, 19 })" Stack="rails" />
+                <ChartSeries Type="ChartSeriesType.Column" Name="CHAPS" Data="@(new object[] { 6, 9, 11, 15 })" Stack="rails" />
+            </ChartSeriesItems>
+            <ChartCategoryAxes>
+                <ChartCategoryAxis Categories="@(new[] { "North", "Midlands", "London", "South" })" />
+            </ChartCategoryAxes>
+        </TelerikChart>
+    </div>
+
+    <div class="glass-card">
+        <h2>Risk Concentration Donut</h2>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Donut" Data="@(new object[] { 58, 28, 14 })" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </div>
+
+    <div class="glass-card full-width">
+        <h2>Hourly Heatmap Proxy</h2>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Line" Name="Mon" Data="@(new object[] { 8, 12, 16, 14, 11, 9 })" />
+                <ChartSeries Type="ChartSeriesType.Line" Name="Tue" Data="@(new object[] { 10, 11, 18, 20, 14, 12 })" />
+                <ChartSeries Type="ChartSeriesType.Line" Name="Wed" Data="@(new object[] { 6, 10, 12, 17, 16, 14 })" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </div>
+
+    <div class="glass-card full-width">
+        <h2>Region to Rail Pivot View</h2>
+        <TelerikGrid Data="@PivotRows">
+            <GridColumns>
+                <GridColumn Field="@nameof(PivotRow.Region)" Title="Region" />
+                <GridColumn Field="@nameof(PivotRow.Rail)" Title="Rail" />
+                <GridColumn Field="@nameof(PivotRow.Q1)" Title="Q1" />
+                <GridColumn Field="@nameof(PivotRow.Q2)" Title="Q2" />
+                <GridColumn Field="@nameof(PivotRow.Q3)" Title="Q3" />
+                <GridColumn Field="@nameof(PivotRow.Q4)" Title="Q4" />
+            </GridColumns>
+        </TelerikGrid>
+    </div>
+</section>
+
+@code {
+    private readonly List<PivotRow> PivotRows =
+    [
+        new() { Region = "London", Rail = "FPS", Q1 = 22, Q2 = 28, Q3 = 31, Q4 = 36 },
+        new() { Region = "London", Rail = "CHAPS", Q1 = 6, Q2 = 8, Q3 = 11, Q4 = 14 },
+        new() { Region = "North", Rail = "BACS", Q1 = 10, Q2 = 13, Q3 = 16, Q4 = 19 }
+    ];
+
+    protected override void OnInitialized()
+    {
+        UiState.SetContext("Payments");
+        UiState.SetInsight("Payments rail mix is shifting toward FPS in London with rising high-value CHAPS volume.");
+    }
+
+    private sealed class PivotRow
+    {
+        public string Region { get; set; } = string.Empty;
+        public string Rail { get; set; } = string.Empty;
+        public int Q1 { get; set; }
+        public int Q2 { get; set; }
+        public int Q3 { get; set; }
+        public int Q4 { get; set; }
+    }
+}

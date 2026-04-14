@@ -1,0 +1,25 @@
+@inject NavigationManager Navigation
+
+<header class="apex-topnav">
+    <div class="brand-wrap">
+        <div class="brand-logo">A</div>
+        <div>
+            <div class="brand-title">APEX Finance</div>
+            <div class="brand-subtitle">Powered by Telerik Blazor</div>
+        </div>
+    </div>
+
+    <nav class="apex-tabs">
+        <NavLink href="/" Match="NavLinkMatch.All">Overview</NavLink>
+        <NavLink href="/payments">Payments</NavLink>
+        <NavLink href="/compliance">Compliance</NavLink>
+        <NavLink href="/calendar">Calendar</NavLink>
+    </nav>
+
+    <div class="topnav-actions">
+        <div class="ai-search">✦ Ask APEX anything...</div>
+        <button class="icon-btn" type="button" aria-label="Notifications">🔔</button>
+        <button class="icon-btn" type="button" aria-label="Theme toggle">◐</button>
+        <div class="avatar">AN</div>
+    </div>
+</header>

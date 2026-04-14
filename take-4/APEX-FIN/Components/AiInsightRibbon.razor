@@ -1,0 +1,21 @@
+@inject DashboardUiState UiState
+
+<section class="glass-card insight-ribbon">
+    @foreach (var chip in Insights)
+    {
+        <button class="insight-chip" type="button" @onclick="() => Select(chip)">
+            @chip.Text
+        </button>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<AiInsightChip> Insights { get; set; } = Array.Empty<AiInsightChip>();
+
+    private void Select(AiInsightChip chip)
+    {
+        UiState.SetInsight(chip.Text);
+        UiState.SetContext(chip.Context);
+    }
+}

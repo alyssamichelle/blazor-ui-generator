@@ -1,0 +1,123 @@
+﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager NavigationManager
+
+<PageTitle>APEX Finance</PageTitle>
+
+<TelerikRootComponent>
+    <div class="apex-shell @(isDarkTheme ? "theme-dark" : "theme-light")">
+        <header class="apex-topbar glass-card">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <div>
+                    <div class="brand-title">APEX FINANCE</div>
+                    <div class="brand-subtitle">Powered by Telerik Blazor</div>
+                </div>
+            </div>
+
+            <nav class="top-tabs">
+                @foreach (var item in navItems)
+                {
+                    <NavLink href="@item.Route" class="top-tab" Match="@item.Match">@item.Title</NavLink>
+                }
+            </nav>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <span class="search-icon">✦</span>
+                    <input type="text" placeholder="Ask APEX AI about risk trends, cash flow, or anomalies..." />
+                </div>
+                <button class="icon-action" title="Notifications">🔔</button>
+                <button class="icon-action" title="Toggle theme" @onclick="ToggleTheme">@ThemeIcon</button>
+                <button class="avatar" title="Signed in user">AN</button>
+            </div>
+        </header>
+
+        <div class="apex-body">
+            <main class="apex-main">
+                @Body
+            </main>
+
+            <aside class="ai-sidebar glass-card">
+                <div class="ai-head">
+                    <h3>✦ APEX AI</h3>
+                    <span>Live analyst copilot</span>
+                </div>
+
+                <div class="context-pill">Context: @ActiveContextLabel</div>
+
+                <div class="chat-thread">
+                    @foreach (var message in AiMessages)
+                    {
+                        <div class="chat-bubble @(message.IsAi ? "ai-bubble" : "user-bubble")">
+                            <strong>@(message.IsAi ? "APEX" : "You")</strong>
+                            <p>@message.Text</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="ai-actions">
+                    <button>Summarize this screen</button>
+                    <button>Run anomaly scan</button>
+                    <button>Draft executive brief</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+</TelerikRootComponent>
+
+@code {
+    private readonly (string Title, string Route, NavLinkMatch Match)[] navItems =
+    [
+        ("Overview", "/", NavLinkMatch.All),
+        ("Payments", "/payments", NavLinkMatch.Prefix),
+        ("Compliance", "/compliance", NavLinkMatch.Prefix),
+        ("Calendar", "/calendar", NavLinkMatch.Prefix)
+    ];
+
+    private bool isDarkTheme = true;
+    private string ActiveContextLabel = "Overview Intelligence";
+    private List<AiMessage> AiMessages = new()
+    {
+        new(true, "I detected 3 payment corridors with unusual authorization failures over the past 4 hours."),
+        new(false, "Which segment has the highest fraud risk right now?"),
+        new(true, "Cross-border card-not-present transactions in LATAM are up 18% risk-over-baseline."),
+        new(true, "I can generate a compliance-safe action plan for operations and treasury.")
+    };
+
+    private string ThemeIcon => isDarkTheme ? "☀️" : "🌙";
+
+    protected override void OnInitialized()
+    {
+        NavigationManager.LocationChanged += HandleLocationChanged;
+        UpdateContextFromRoute(NavigationManager.Uri);
+    }
+
+    private void ToggleTheme() => isDarkTheme = !isDarkTheme;
+
+    private void HandleLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        UpdateContextFromRoute(args.Location);
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void UpdateContextFromRoute(string location)
+    {
+        var path = NavigationManager.ToBaseRelativePath(location).ToLowerInvariant();
+
+        ActiveContextLabel = path switch
+        {
+            var p when p.StartsWith("payments") => "Payments Risk Monitor",
+            var p when p.StartsWith("compliance") => "RegTech Compliance Radar",
+            var p when p.StartsWith("calendar") => "Liquidity & Events Planner",
+            _ => "Overview Intelligence"
+        };
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= HandleLocationChanged;
+    }
+
+    private record AiMessage(bool IsAi, string Text);
+}

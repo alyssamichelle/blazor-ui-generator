@@ -1,0 +1,8 @@
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/rpswa.dswa.cache.json
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.GeneratedMSBuildEditorConfig.editorconfig
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.AssemblyInfoInputs.cache
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.AssemblyInfo.cs
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.csproj.CoreCompileInputs.cache
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.MvcApplicationPartsAssemblyInfo.cache
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.RazorAssemblyInfo.cache
+/Users/alyssanicoll/Development/prompt-challenge/blazor/take-3/Apex-Finance/obj/Debug/net7.0/Apex-Finance.RazorAssemblyInfo.cs

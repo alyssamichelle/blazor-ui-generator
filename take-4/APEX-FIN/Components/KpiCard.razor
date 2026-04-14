@@ -1,0 +1,19 @@
+<div class="kpi-card glass-card">
+    <div class="kpi-header">
+        <span>@Model.Title</span>
+        <span class="kpi-delta @(Model.Positive ? "good" : "bad")">@Model.Delta</span>
+    </div>
+    <div class="kpi-value">@Model.Value</div>
+    <TelerikChart>
+        <ChartSeriesItems>
+            <ChartSeries Type="ChartSeriesType.Line" Data="@SparklineData" />
+        </ChartSeriesItems>
+    </TelerikChart>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public KpiCardModel Model { get; set; } = default!;
+
+    private IEnumerable<object> SparklineData => Model.SparklineData.Select(value => (object)value);
+}

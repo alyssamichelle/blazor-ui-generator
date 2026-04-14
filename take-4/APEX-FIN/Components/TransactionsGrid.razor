@@ -1,0 +1,89 @@
+<section class="glass-card grid-shell">
+    <div class="grid-toolbar">
+        <TelerikTextBox Placeholder="Filter with AI..." Width="260px" @bind-Value="@FilterText" />
+        <div class="quick-filters">
+            <TelerikButton Class="chip-btn" OnClick="@(() => ApplyFilter("Failed"))">Failed today</TelerikButton>
+            <TelerikButton Class="chip-btn" OnClick="@(() => ApplyFilter("HighValue"))">High value &gt; GBP 50k</TelerikButton>
+            <TelerikButton Class="chip-btn" OnClick="@(() => ApplyFilter("Fraud"))">Fraud flagged</TelerikButton>
+        </div>
+    </div>
+
+    <TelerikGrid Data="@FilteredData"
+                 Height="480px"
+                 Pageable="true"
+                 Sortable="true"
+                 FilterMode="@GridFilterMode.FilterRow"
+                 RowHeight="52">
+        <GridColumns>
+            <GridColumn Field="@nameof(TransactionRecord.TransactionId)" Title="Transaction ID" Width="170px" />
+            <GridColumn Field="@nameof(TransactionRecord.Merchant)" Title="Merchant" Width="170px" />
+            <GridColumn Field="@nameof(TransactionRecord.Amount)" Title="Amount" Width="120px">
+                <Template Context="row">
+                    @{
+                        var item = (TransactionRecord)row;
+                    }
+                    GBP @item.Amount.ToString("N0")
+                </Template>
+            </GridColumn>
+            <GridColumn Field="@nameof(TransactionRecord.Currency)" Title="Currency" Width="90px" />
+            <GridColumn Field="@nameof(TransactionRecord.Status)" Title="Status" Width="120px">
+                <Template Context="row">
+                    @{
+                        var item = (TransactionRecord)row;
+                    }
+                    <span class="status-pill @item.Status.ToLowerInvariant()">@item.Status</span>
+                </Template>
+            </GridColumn>
+            <GridColumn Field="@nameof(TransactionRecord.PaymentRail)" Title="Payment Rail" Width="130px" />
+            <GridColumn Field="@nameof(TransactionRecord.RiskScore)" Title="Risk Score" Width="180px">
+                <Template Context="row">
+                    @{
+                        var item = (TransactionRecord)row;
+                    }
+                    <TelerikProgressBar Class="risk-progress"
+                                        Value="@item.RiskScore" />
+                </Template>
+            </GridColumn>
+            <GridColumn Field="@nameof(TransactionRecord.Timestamp)" Title="Timestamp" Width="180px" DisplayFormat="{0:dd MMM HH:mm}" />
+            <GridColumn Field="@nameof(TransactionRecord.AiFlag)" Title="AI Flag" Width="180px">
+                <Template Context="row">
+                    @{
+                        var item = (TransactionRecord)row;
+                    }
+                    <span class="ai-flag">✦ @item.AiFlag</span>
+                </Template>
+            </GridColumn>
+        </GridColumns>
+    </TelerikGrid>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<TransactionRecord> Data { get; set; } = Array.Empty<TransactionRecord>();
+
+    private string FilterText { get; set; } = string.Empty;
+    private string ActivePreset { get; set; } = string.Empty;
+
+    private IEnumerable<TransactionRecord> FilteredData => Data.Where(item =>
+    {
+        var search = string.IsNullOrWhiteSpace(FilterText)
+            || item.TransactionId.Contains(FilterText, StringComparison.OrdinalIgnoreCase)
+            || item.Merchant.Contains(FilterText, StringComparison.OrdinalIgnoreCase)
+            || item.Status.Contains(FilterText, StringComparison.OrdinalIgnoreCase);
+
+        var preset = ActivePreset switch
+        {
+            "Failed" => item.Status == "Failed",
+            "HighValue" => item.Amount > 50000m,
+            "Fraud" => item.AiFlag.Contains("Fraud", StringComparison.OrdinalIgnoreCase),
+            _ => true
+        };
+
+        return search && preset;
+    });
+
+    private void ApplyFilter(string preset)
+    {
+        ActivePreset = ActivePreset == preset ? string.Empty : preset;
+    }
+}

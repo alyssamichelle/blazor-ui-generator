@@ -1,0 +1,63 @@
+@page "/payments"
+
+<PageTitle>Payments</PageTitle>
+
+<section class="screen-head">
+    <div>
+        <h1>Payments Intelligence</h1>
+        <p>Real-time corridor health, settlement pressure, and AI-led throughput optimization.</p>
+    </div>
+</section>
+
+<section class="two-col">
+    <article class="glass-card panel">
+        <h3>Authorization vs Settlement</h3>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Line" Name="Authorizations" Data="@AuthSeries" Field="Value" CategoryField="Hour" Color="#00C896" />
+                <ChartSeries Type="ChartSeriesType.Line" Name="Settlements" Data="@SettlementSeries" Field="Value" CategoryField="Hour" Color="#818cf8" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </article>
+
+    <article class="glass-card panel">
+        <h3>Rail Mix</h3>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Donut" Data="@RailMix" Field="Share" CategoryField="Rail" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </article>
+</section>
+
+<section class="glass-card panel">
+    <h3>Pivot Operations Matrix</h3>
+    <TelerikPivotGrid Data="@PivotRows" Height="460px" />
+</section>
+
+@code {
+    private readonly List<MetricPoint> AuthSeries =
+    [
+        new("08:00", 82), new("09:00", 97), new("10:00", 104), new("11:00", 120), new("12:00", 116)
+    ];
+
+    private readonly List<MetricPoint> SettlementSeries =
+    [
+        new("08:00", 75), new("09:00", 90), new("10:00", 96), new("11:00", 108), new("12:00", 109)
+    ];
+
+    private readonly List<RailSlice> RailMix =
+    [
+        new("Cards", 46), new("Wallet", 24), new("ACH", 18), new("Wire", 12)
+    ];
+
+    private readonly List<PivotRow> PivotRows =
+    [
+        new("NA", "Cards", "Approved", 812), new("NA", "Cards", "Review", 64), new("EU", "Wallet", "Approved", 706),
+        new("EU", "Wallet", "Blocked", 38), new("APAC", "Transfer", "Approved", 554), new("LATAM", "Transfer", "Review", 79)
+    ];
+
+    private sealed record MetricPoint(string Hour, int Value);
+    private sealed record RailSlice(string Rail, int Share);
+    private sealed record PivotRow(string Region, string Rail, string Decision, int Count);
+}

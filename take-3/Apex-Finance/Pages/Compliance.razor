@@ -1,0 +1,64 @@
+@page "/compliance"
+
+<PageTitle>Compliance</PageTitle>
+
+<section class="screen-head">
+    <div>
+        <h1>Compliance AI Center</h1>
+        <p>Monitoring policy adherence, control drift, and remediation timelines in one view.</p>
+    </div>
+    <div class="status-pill warn">3 escalations require analyst review</div>
+</section>
+
+<section class="two-col">
+    <article class="glass-card panel">
+        <h3>Policy Confidence Gauge</h3>
+        <TelerikCircularGauge>
+            <CircularGaugePointers>
+                <CircularGaugePointer Value="86"></CircularGaugePointer>
+            </CircularGaugePointers>
+        </TelerikCircularGauge>
+    </article>
+
+    <article class="glass-card panel">
+        <h3>Drift Trend</h3>
+        <TelerikChart>
+            <ChartSeriesItems>
+                <ChartSeries Type="ChartSeriesType.Line" Data="@DriftData" Field="Value" CategoryField="Week" Color="#ef4444" />
+            </ChartSeriesItems>
+        </TelerikChart>
+    </article>
+</section>
+
+<section class="glass-card panel">
+    <div class="gantt-head">
+        <h3>Regulatory Remediation Timeline</h3>
+        <span class="ai-suggestion">AI suggestion: parallelize KYC stream B and sanction-list audit to recover 2 days.</span>
+    </div>
+    <TelerikGantt Data="@Tasks" Height="480px"
+                  IdField="@nameof(ComplianceTask.Id)"
+                  ParentIdField="@nameof(ComplianceTask.ParentId)"
+                  TitleField="@nameof(ComplianceTask.Title)"
+                  StartField="@nameof(ComplianceTask.Start)"
+                  EndField="@nameof(ComplianceTask.End)"
+                  PercentCompleteField="@nameof(ComplianceTask.Completion)" />
+</section>
+
+@code {
+    private readonly List<DriftPoint> DriftData =
+    [
+        new("W1", 8), new("W2", 12), new("W3", 10), new("W4", 14), new("W5", 9)
+    ];
+
+    private readonly List<ComplianceTask> Tasks =
+    [
+        new(1, null, "Quarterly Compliance Program", DateTime.Today, DateTime.Today.AddDays(12), 45),
+        new(2, 1, "KYC Stream A", DateTime.Today, DateTime.Today.AddDays(4), 70),
+        new(3, 1, "KYC Stream B", DateTime.Today.AddDays(2), DateTime.Today.AddDays(7), 35),
+        new(4, 1, "Sanctions List Validation", DateTime.Today.AddDays(5), DateTime.Today.AddDays(10), 20),
+        new(5, 1, "Final Internal Sign-off", DateTime.Today.AddDays(10), DateTime.Today.AddDays(12), 0)
+    ];
+
+    private sealed record DriftPoint(string Week, int Value);
+    private sealed record ComplianceTask(int Id, int? ParentId, string Title, DateTime Start, DateTime End, decimal Completion);
+}

@@ -1,0 +1,55 @@
+﻿@page "/"
+@inject DashboardUiState UiState
+
+<PageTitle>Overview | APEX Finance</PageTitle>
+
+<section class="overview-page">
+    <div class="kpi-strip">
+        @foreach (var card in Kpis)
+        {
+            <KpiCard Model="@card" />
+        }
+    </div>
+
+    <AiInsightRibbon Insights="@Insights" />
+
+    <TransactionsGrid Data="@Transactions" />
+</section>
+
+@code {
+    private readonly List<KpiCardModel> Kpis =
+    [
+        new() { Title = "Total Volume", Value = "GBP 98.4M", Delta = "+8.2%", Positive = true, SparklineData = [72, 75, 79, 83, 89, 98] },
+        new() { Title = "Successful Payments", Value = "1,248,011", Delta = "+3.4%", Positive = true, SparklineData = [65, 66, 69, 70, 73, 76] },
+        new() { Title = "Failed Transactions", Value = "18,420", Delta = "+2.1%", Positive = false, SparklineData = [12, 11, 12, 14, 16, 18] },
+        new() { Title = "Avg Processing Time", Value = "1.8s", Delta = "-0.4s", Positive = true, SparklineData = [3.0m, 2.9m, 2.5m, 2.3m, 2.0m, 1.8m] },
+        new() { Title = "Fraud Alerts", Value = "149", Delta = "+12.5%", Positive = false, SparklineData = [31, 29, 34, 39, 41, 49] },
+        new() { Title = "Net Settlement", Value = "GBP 86.7M", Delta = "+6.0%", Positive = true, SparklineData = [55, 58, 60, 67, 73, 86] }
+    ];
+
+    private readonly List<AiInsightChip> Insights =
+    [
+        new() { Text = "Failed payments up 23% in EU region last 2h", Context = "Grid" },
+        new() { Text = "Fraud pattern detected: card testing cluster", Context = "KPI" },
+        new() { Text = "High-value Faster Payments lagging in London node", Context = "Grid" },
+        new() { Text = "Settlement forecast shows GBP 2.1M upside by 18:00", Context = "KPI" },
+        new() { Text = "Compliance queue risk rises due to KYC rechecks", Context = "Gantt" }
+    ];
+
+    private readonly List<TransactionRecord> Transactions =
+    [
+        new() { TransactionId = "TXN-2024-781244", Merchant = "Aldgate Retail", Amount = 12400, Status = "Success", PaymentRail = "FPS", RiskScore = 24, Timestamp = DateTime.Now.AddMinutes(-8), AiFlag = "Healthy flow" },
+        new() { TransactionId = "TXN-2024-781245", Merchant = "Northwave Travel", Amount = 84420, Status = "Pending", PaymentRail = "CHAPS", RiskScore = 62, Timestamp = DateTime.Now.AddMinutes(-11), AiFlag = "Manual review" },
+        new() { TransactionId = "TXN-2024-781246", Merchant = "Beacon Markets", Amount = 3210, Status = "Failed", PaymentRail = "BACS", RiskScore = 79, Timestamp = DateTime.Now.AddMinutes(-15), AiFlag = "Fraud watch" },
+        new() { TransactionId = "TXN-2024-781247", Merchant = "Vertex Health", Amount = 50320, Status = "Success", PaymentRail = "FPS", RiskScore = 48, Timestamp = DateTime.Now.AddMinutes(-22), AiFlag = "Step-up passed" },
+        new() { TransactionId = "TXN-2024-781248", Merchant = "Cobalt Energy", Amount = 91000, Status = "Failed", PaymentRail = "CHAPS", RiskScore = 88, Timestamp = DateTime.Now.AddMinutes(-29), AiFlag = "Fraud anomaly" },
+        new() { TransactionId = "TXN-2024-781249", Merchant = "Pearl Mobility", Amount = 7600, Status = "Success", PaymentRail = "FPS", RiskScore = 31, Timestamp = DateTime.Now.AddMinutes(-35), AiFlag = "Recovered retry" },
+        new() { TransactionId = "TXN-2024-781250", Merchant = "Sterling Media", Amount = 28670, Status = "Pending", PaymentRail = "BACS", RiskScore = 56, Timestamp = DateTime.Now.AddMinutes(-41), AiFlag = "Rule-check" },
+        new() { TransactionId = "TXN-2024-781251", Merchant = "Luma Foods", Amount = 1900, Status = "Success", PaymentRail = "FPS", RiskScore = 22, Timestamp = DateTime.Now.AddMinutes(-48), AiFlag = "Stable" }
+    ];
+
+    protected override void OnInitialized()
+    {
+        UiState.SetContext("Overview");
+    }
+}

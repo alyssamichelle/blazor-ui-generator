@@ -1,0 +1,328 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Apex-Finance/1.0.0": {
+        "dependencies": {
+          "Telerik.UI.for.Blazor": "13.1.0"
+        },
+        "runtime": {
+          "Apex-Finance.dll": {}
+        }
+      },
+      "Microsoft.Extensions.AI/9.5.0": {
+        "dependencies": {
+          "Microsoft.Extensions.AI.Abstractions": "9.5.0"
+        },
+        "runtime": {
+          "lib/net9.0/Microsoft.Extensions.AI.dll": {
+            "assemblyVersion": "9.5.0.0",
+            "fileVersion": "9.500.25.26507"
+          }
+        }
+      },
+      "Microsoft.Extensions.AI.Abstractions/9.5.0": {
+        "runtime": {
+          "lib/net9.0/Microsoft.Extensions.AI.Abstractions.dll": {
+            "assemblyVersion": "9.5.0.0",
+            "fileVersion": "9.500.25.26507"
+          }
+        }
+      },
+      "Telerik.AI.SmartComponents.Extensions/2.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.AI": "9.5.0"
+        },
+        "runtime": {
+          "lib/net8.0/Telerik.AI.SmartComponents.Extensions.dll": {
+            "assemblyVersion": "2.1.0.0",
+            "fileVersion": "2.1.0.0"
+          }
+        }
+      },
+      "Telerik.DataSource/4.0.1": {
+        "runtime": {
+          "lib/net8.0/Telerik.DataSource.dll": {
+            "assemblyVersion": "4.0.1.0",
+            "fileVersion": "4.0.1.0"
+          }
+        }
+      },
+      "Telerik.Documents.Core/2026.1.210": {
+        "dependencies": {
+          "Telerik.Licensing": "1.6.40"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Documents.Core.dll": {
+            "assemblyVersion": "2026.1.210.20",
+            "fileVersion": "2026.1.210.20"
+          }
+        }
+      },
+      "Telerik.Documents.Fixed/2026.1.210": {
+        "dependencies": {
+          "Telerik.Documents.Core": "2026.1.210",
+          "Telerik.Licensing": "1.6.40"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Documents.Fixed.dll": {
+            "assemblyVersion": "2026.1.210.20",
+            "fileVersion": "2026.1.210.20"
+          }
+        }
+      },
+      "Telerik.Documents.Spreadsheet/2026.1.210": {
+        "dependencies": {
+          "Telerik.Documents.Core": "2026.1.210",
+          "Telerik.Licensing": "1.6.40"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Documents.Spreadsheet.dll": {
+            "assemblyVersion": "2026.1.210.20",
+            "fileVersion": "2026.1.210.20"
+          }
+        }
+      },
+      "Telerik.Documents.Spreadsheet.FormatProviders.Pdf/2026.1.210": {
+        "dependencies": {
+          "Telerik.Documents.Core": "2026.1.210",
+          "Telerik.Documents.Fixed": "2026.1.210",
+          "Telerik.Documents.Spreadsheet": "2026.1.210",
+          "Telerik.Licensing": "1.6.40"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Documents.Spreadsheet.FormatProviders.Pdf.dll": {
+            "assemblyVersion": "2026.1.210.20",
+            "fileVersion": "2026.1.210.20"
+          }
+        }
+      },
+      "Telerik.Documents.SpreadsheetStreaming/2026.1.210": {
+        "dependencies": {
+          "Telerik.Licensing": "1.6.40"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Documents.SpreadsheetStreaming.dll": {
+            "assemblyVersion": "2026.1.210.20",
+            "fileVersion": "2026.1.210.20"
+          }
+        }
+      },
+      "Telerik.FontIcons/4.8.0": {
+        "runtime": {
+          "lib/netstandard2.0/Telerik.FontIcons.dll": {
+            "assemblyVersion": "4.8.0.0",
+            "fileVersion": "4.8.0.0"
+          }
+        }
+      },
+      "Telerik.Licensing/1.6.40": {
+        "runtime": {
+          "lib/net10.0/Telerik.Licensing.Runtime.dll": {
+            "assemblyVersion": "1.6.40.0",
+            "fileVersion": "1.6.40.0"
+          }
+        }
+      },
+      "Telerik.Pivot.Core/0.1.7": {
+        "runtime": {
+          "lib/netstandard2.1/Telerik.Pivot.Core.dll": {
+            "assemblyVersion": "0.1.7.0",
+            "fileVersion": "0.1.7.0"
+          }
+        }
+      },
+      "Telerik.Pivot.DataProviders.Xmla/0.1.8": {
+        "dependencies": {
+          "Telerik.Pivot.Core": "0.1.7"
+        },
+        "runtime": {
+          "lib/netstandard2.1/Telerik.Pivot.DataProviders.Xmla.dll": {
+            "assemblyVersion": "0.1.8.0",
+            "fileVersion": "0.1.8.0"
+          }
+        }
+      },
+      "Telerik.Recurrence/0.2.7": {
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Recurrence.dll": {
+            "assemblyVersion": "0.2.7.0",
+            "fileVersion": "0.2.7.0"
+          }
+        }
+      },
+      "Telerik.SvgIcons/4.8.0": {
+        "runtime": {
+          "lib/netstandard2.0/Telerik.SvgIcons.dll": {
+            "assemblyVersion": "4.8.0.0",
+            "fileVersion": "4.8.0.0"
+          }
+        }
+      },
+      "Telerik.UI.for.Blazor/13.1.0": {
+        "dependencies": {
+          "Microsoft.Extensions.AI.Abstractions": "9.5.0",
+          "Telerik.AI.SmartComponents.Extensions": "2.1.0",
+          "Telerik.DataSource": "4.0.1",
+          "Telerik.Documents.Spreadsheet": "2026.1.210",
+          "Telerik.Documents.Spreadsheet.FormatProviders.Pdf": "2026.1.210",
+          "Telerik.Documents.SpreadsheetStreaming": "2026.1.210",
+          "Telerik.FontIcons": "4.8.0",
+          "Telerik.Licensing": "1.6.40",
+          "Telerik.Pivot.Core": "0.1.7",
+          "Telerik.Pivot.DataProviders.Xmla": "0.1.8",
+          "Telerik.Recurrence": "0.2.7",
+          "Telerik.SvgIcons": "4.8.0",
+          "Telerik.Zip": "2026.1.210"
+        },
+        "runtime": {
+          "lib/net8.0/Telerik.Blazor.dll": {
+            "assemblyVersion": "13.1.0.0",
+            "fileVersion": "13.1.0.0"
+          }
+        }
+      },
+      "Telerik.Zip/2026.1.210": {
+        "dependencies": {
+          "Telerik.Licensing": "1.6.40"
+        },
+        "runtime": {
+          "lib/netstandard2.0/Telerik.Zip.dll": {
+            "assemblyVersion": "2026.1.210.20",
+            "fileVersion": "2026.1.210.20"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Apex-Finance/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.AI/9.5.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-RBq/TspXI7UScO5+fHXIrnlDvX8pnvFcHWag3OPPivJgjqmI/RF70dpTPmMIly9dG+z+86kLP2KGkA2UiZ9tVQ==",
+      "path": "microsoft.extensions.ai/9.5.0",
+      "hashPath": "microsoft.extensions.ai.9.5.0.nupkg.sha512"
+    },
+    "Microsoft.Extensions.AI.Abstractions/9.5.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Y46j1S4zOPtLAHCUzhHIm1IhCMr7764754bLYupyc1JZcvLNXjUk+VC7H3Bou20S2hHgDJnfox7X/H/3BYEvzA==",
+      "path": "microsoft.extensions.ai.abstractions/9.5.0",
+      "hashPath": "microsoft.extensions.ai.abstractions.9.5.0.nupkg.sha512"
+    },
+    "Telerik.AI.SmartComponents.Extensions/2.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-yuOYXSkQ3orgryqYki0kodCpkRCFqjxybWI4VG4YTeFN+uWOhkX8g1z8yncYzXQhwBKhVjrhHI16g0VV9zpUdQ==",
+      "path": "telerik.ai.smartcomponents.extensions/2.1.0",
+      "hashPath": "telerik.ai.smartcomponents.extensions.2.1.0.nupkg.sha512"
+    },
+    "Telerik.DataSource/4.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-YhQc+uVcLYViURMzZClABE1T6FfOdJUjT6/Bc24OcHbmQSzaXTXN77q5fhPpvERXA4kJyLnzEfLR8I8nzrg/ZQ==",
+      "path": "telerik.datasource/4.0.1",
+      "hashPath": "telerik.datasource.4.0.1.nupkg.sha512"
+    },
+    "Telerik.Documents.Core/2026.1.210": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-r5gqqeZNBtJq/H3OqIjt+WWyWUgT0X3VRv7fqII6Mr0+qoLCmQZ3F69LBTzKqV59/sPVl/SuAHbmljHHvvI8Aw==",
+      "path": "telerik.documents.core/2026.1.210",
+      "hashPath": "telerik.documents.core.2026.1.210.nupkg.sha512"
+    },
+    "Telerik.Documents.Fixed/2026.1.210": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-VPEOuM4j/fedFt1Z0LCXXZoT0fIueCym4gYT4QKH8fjN5E6mBQfrAaciEV6kIXWBESQ5RZC8sMhbVW2LX6qx8A==",
+      "path": "telerik.documents.fixed/2026.1.210",
+      "hashPath": "telerik.documents.fixed.2026.1.210.nupkg.sha512"
+    },
+    "Telerik.Documents.Spreadsheet/2026.1.210": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-tn93rFt5r1JI+pNLggtzzhrEnUoR0B9w8OSKyYjuOz8wu/Na+19Okr8BymOguCoGQnf5v9MIEMajrBZ5kyHptg==",
+      "path": "telerik.documents.spreadsheet/2026.1.210",
+      "hashPath": "telerik.documents.spreadsheet.2026.1.210.nupkg.sha512"
+    },
+    "Telerik.Documents.Spreadsheet.FormatProviders.Pdf/2026.1.210": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Vho1Q1HikoZUshDlAl6dTXy3fPMuH6wu0H2MaSRwTvKlWIrppGWZnvVPY8XCXJIYe3VYIs+tQq/ZDJMsPZCw4Q==",
+      "path": "telerik.documents.spreadsheet.formatproviders.pdf/2026.1.210",
+      "hashPath": "telerik.documents.spreadsheet.formatproviders.pdf.2026.1.210.nupkg.sha512"
+    },
+    "Telerik.Documents.SpreadsheetStreaming/2026.1.210": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cAtgYKEJT0Dc6aYQ+cGVADwizukIpUenKx5SFR6ujaBe6SHoYauWSUYMtr1wxUe9McfonzGyT+A/FwO97w3oPw==",
+      "path": "telerik.documents.spreadsheetstreaming/2026.1.210",
+      "hashPath": "telerik.documents.spreadsheetstreaming.2026.1.210.nupkg.sha512"
+    },
+    "Telerik.FontIcons/4.8.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-p3sBv3NgyeMwASBzWaTLTFnAaTq24nKXz6ofBC9geqB8r6t6AafIQl3D4T8dtAcB2xqvfTTjAdQIb+sx060BrA==",
+      "path": "telerik.fonticons/4.8.0",
+      "hashPath": "telerik.fonticons.4.8.0.nupkg.sha512"
+    },
+    "Telerik.Licensing/1.6.40": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GMGBM+0vGdMbpM6DW70NwdKq8je+VU9DL8xURHRmP2y79VdUnHsta5CzYoMu5KhawVPNMWWj0YBJGkFGHUGwdg==",
+      "path": "telerik.licensing/1.6.40",
+      "hashPath": "telerik.licensing.1.6.40.nupkg.sha512"
+    },
+    "Telerik.Pivot.Core/0.1.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4LiDUL1GjhaMvt8AfSMgVOMmrh1G7lli0AXuw7e3qTsXFYDBvPSYSPDk0F4Vokd6EPNfizdplrgO5talWqI5Bw==",
+      "path": "telerik.pivot.core/0.1.7",
+      "hashPath": "telerik.pivot.core.0.1.7.nupkg.sha512"
+    },
+    "Telerik.Pivot.DataProviders.Xmla/0.1.8": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-X0uhDnLT3cHt5dN4OEKhqW2hvsBA4LQkWxtfsVIaXfWCWzfHmDyluRJ7p2Z3rSeqU22lyVE0nfQdmpo5UYL9/Q==",
+      "path": "telerik.pivot.dataproviders.xmla/0.1.8",
+      "hashPath": "telerik.pivot.dataproviders.xmla.0.1.8.nupkg.sha512"
+    },
+    "Telerik.Recurrence/0.2.7": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-RZNtBRKtd2V8VU7oxO+39doBwXKD+W3KZ15j40PEB9R3lzkOpbYk6dWPAFv5d+dV2MAt4J7wUcpe2Ql9DPjeVA==",
+      "path": "telerik.recurrence/0.2.7",
+      "hashPath": "telerik.recurrence.0.2.7.nupkg.sha512"
+    },
+    "Telerik.SvgIcons/4.8.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-CAWiJd6SB+AECyfL7bGjDpzxgoElt6gqEf7aDpUzi8KIgrqvQhum0y9lZa1ez7VtcdzLl6fMgpjTAy8Y9Wapjg==",
+      "path": "telerik.svgicons/4.8.0",
+      "hashPath": "telerik.svgicons.4.8.0.nupkg.sha512"
+    },
+    "Telerik.UI.for.Blazor/13.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-VIIs0CGsmz9orrxyvnGFaOS9ezsynp7RWjOAgtPGoU1z69IFV8cEPMFJX88qG103uMsp7gjXste9ccQMqFt6/A==",
+      "path": "telerik.ui.for.blazor/13.1.0",
+      "hashPath": "telerik.ui.for.blazor.13.1.0.nupkg.sha512"
+    },
+    "Telerik.Zip/2026.1.210": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-aTsAQQeO3+a7FHjxd8vWrVeFfoYkQGOywWHMsWubvo/v1b4dPCn+Mp5IruwT2FW+ssaNOBw8kuLDk4slo8Csjw==",
+      "path": "telerik.zip/2026.1.210",
+      "hashPath": "telerik.zip.2026.1.210.nupkg.sha512"
+    }
+  }
+}
